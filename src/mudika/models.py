@@ -226,6 +226,12 @@ def list_orders(pickup_date):
     return [get_order(row["id"]) for row in rows]
 
 
+def count_orders_by_date():
+    """{pickup_date: number of orders}"""
+    rows = get_db().all("SELECT pickup_date, COUNT(*) AS count FROM orders GROUP BY pickup_date")
+    return {row["pickup_date"]: row["count"] for row in rows}
+
+
 def list_unsynced_orders():
     """Orders that haven't been copied to the Google Sheet yet (oldest first)."""
     rows = get_db().all("SELECT id FROM orders WHERE sheet_synced = 0 ORDER BY created_at")
