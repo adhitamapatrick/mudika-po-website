@@ -48,6 +48,7 @@
                     </div>
                     <div class="pickup-date-actions">
                         <a href="{{ url_for('admin.manage_date', pickup_date=pickup_date) }}">Manage</a>
+                        <a href="{{ url_for('admin.date_orders', pickup_date=pickup_date) }}">Orders ({{ order_counts.get(pickup_date, 0) }})</a>
                         <form method="post" data-confirm="Remove pickup date {{ pickup_date }} and all of its menu items?" action="{{ url_for('admin.delete_date', pickup_date=pickup_date) }}">
                             <button type="submit" class="delete-button">Remove</button>
                         </form>

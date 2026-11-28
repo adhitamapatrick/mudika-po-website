@@ -72,6 +72,7 @@ def dates():
     return render_template(
         "admin_dates.html",
         pickup_dates=[row["pickup_date"] for row in models.list_pickup_dates()],
+        order_counts=models.count_orders_by_date(),
         settings=models.get_settings(),
         sheets_configured=sheets.sheets_configured(),
         unsynced_count=models.count_unsynced_orders(),
@@ -123,9 +124,17 @@ def manage_date(pickup_date):
         schedule=schedule,
         active_pickup_date=models.get_settings()["active_pickup_date"],
         menu=models.list_menu_items(pickup_date),
-        orders=models.list_orders(pickup_date),
+        order_count=models.count_orders_by_date().get(pickup_date, 0),
         pickup_locations=PICKUP_LOCATIONS,
     )
+
+
+@bp.route("/<pickup_date>/orders")
+def date_orders(pickup_date):
+    schedule = _load_date_or_redirect(pickup_date)
+    if not schedule:
+        return redirect(url_for("admin.dates"))
+    return render_template("admin_orders.html", schedule=schedule, orders=models.list_orders(pickup_date))
 
 
 @bp.route("/<pickup_date>/activate", methods=["POST"])

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Orders | Mudika PO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+    <header class="admin-header">
+        <div>
+            <p class="eyebrow">Mudika PO / Orders for pickup date</p>
+            <h1>{{ schedule.pickup_date }}</h1>
+        </div>
+        <nav class="admin-nav">
+            <a href="{{ url_for('admin.dates') }}">All pickup dates</a>
+            <a href="{{ url_for('admin.manage_date', pickup_date=schedule.pickup_date) }}">Menu and schedule</a>
+            <a href="{{ url_for('customer.home') }}">Customer page</a>
+            <form method="post" action="{{ url_for('admin.logout') }}">
+                <button type="submit" class="link-button">Log out</button>
+            </form>
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="admin-messages" role="status">
+                {% for category, message in messages %}
+                    <p class="message message-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {# ---------- Orders for this pickup date ---------- #}
+        <section class="admin-section">
+            <h2>{{ orders|length }} order(s)</h2>
+            {% if orders %}
+            <p>Total: <strong>${{ '%.2f'|format(orders|sum(attribute='total_cents') / 100) }}</strong></p>
+            <div class="orders-table-wrapper">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Submitted</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Payment</th>
+                            <th>Items</th>
+                            <th>Additional info</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>{{ order.reference }}</td>
+                            <td>{{ order.created_at[:16].replace('T', ' ') }}</td>
+                            <td>{{ order.customer_name }}</td>
+                            <td>{{ order.customer_phone }}</td>
+                            <td>{{ 'E-transfer' if order.payment_method == 'etransfer' else 'Cash' }}</td>
+                            <td>
+                                <ul>
+                                    {% for item in order['items'] %}
+                                    <li>{{ item.quantity }} × {{ item.item_name }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                            <td class="order-notes">{{ order.additional_info }}</td>
+                            <td>${{ order.total }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p>No orders yet for this pickup date.</p>
+            {% endif %}
+        </section>
+
+    </main>
+</body>
+</html>

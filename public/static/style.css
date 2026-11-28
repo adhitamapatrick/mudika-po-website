@@ -871,3 +871,135 @@ body {
 .orders-table td:nth-child(5) {
   white-space: nowrap;
 }
+
+/* ---------- Added: menu cards keep the quantity control at the bottom ---------- */
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-item-info-container {
+  flex: 1;
+}
+
+.payment-options label span {
+  min-width: 0;
+  overflow-wrap: anywhere; /* long e-transfer emails wrap instead of overflowing */
+}
+
+/* ---------- Added: phone layout (screens up to 520px wide) ---------- */
+@media (max-width: 520px) {
+  /* Use the whole screen width */
+  .customer-page {
+    padding: 12px;
+  }
+
+  .customer-logo {
+    width: 96px;
+    height: auto;
+    margin-bottom: 12px;
+  }
+
+  .customer-frame {
+    padding: 20px 14px;
+  }
+
+  .customer-frame > h1 {
+    margin-top: 0;
+  }
+
+  /* Contact people: three side by side */
+  .contact-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .contact-chip {
+    min-width: 0;
+    padding: 6px 4px;
+  }
+
+  .contact-name {
+    font-size: 0.9rem;
+  }
+
+  .contact-phone {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* Payment: radio button stays on the first line, long email wraps */
+  .payment-options label {
+    align-items: flex-start;
+  }
+
+  .payment-options input {
+    margin-top: 3px;
+  }
+
+  /* Menu: two items per row */
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .menu-item {
+    padding: 8px;
+  }
+
+  .menu-item-image-container,
+  .menu-item-image-container img,
+  .menu-item-no-image {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .menu-item-name {
+    margin: 8px 0 2px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .menu-item-vendor {
+    font-size: 12px;
+  }
+
+  .menu-item-price {
+    margin: 6px 0;
+    font-size: 15px;
+  }
+
+  .menu-item-details {
+    margin: 4px 0;
+    font-size: 12.5px;
+  }
+
+  .stock-remaining {
+    margin: 4px 0;
+    font-size: 13px;
+  }
+
+  .quantity-control {
+    margin-top: 6px;
+    gap: 4px;
+  }
+
+  .quantity-label {
+    font-size: 0.75rem;
+  }
+
+  .quantity-adjuster {
+    gap: 4px;
+  }
+
+  .quantity-adjuster button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .quantity-input {
+    width: 40px;
+  }
+}
